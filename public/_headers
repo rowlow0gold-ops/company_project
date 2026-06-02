@@ -25,3 +25,8 @@
 /admin/*
   X-Robots-Tag: noindex, nofollow
   Cross-Origin-Resource-Policy: cross-origin
+
+# Force UTF-8 on the YAML config so Korean labels render correctly.
+/admin/config.yml
+  Content-Type: text/yaml; charset=utf-8
+  Cache-Control: no-cache, must-revalidate
