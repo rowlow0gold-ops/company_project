@@ -111,7 +111,7 @@ collections:
               - { name: id,             label: ID,                 widget: number }
               - { name: category,       label: 카테고리 (press/conference/award), widget: string }
               - { name: category_label, label: 카테고리 라벨,        widget: string }
-              - { name: date,           label: 날짜,                widget: date }
+              - { name: date,           label: 날짜,                widget: datetime, type: date }
               - { name: title,          label: 제목,                widget: string }
               - { name: excerpt,        label: 본문 요약,           widget: text }
               - { name: image,          label: 대표 이미지 URL,      widget: string }
