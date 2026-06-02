@@ -43,10 +43,59 @@ const pageTitle = title
     <meta property="og:description" content={desc} />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Preconnect to third-party hosts used above the fold. -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="preconnect" href="https://videos.pexels.com" crossorigin />
+    <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+
+    <!-- Pretendard font CSS — loaded with media-print swap trick so it doesn't
+         block the critical render path. JS re-enables it on load. -->
     <link
-      rel="stylesheet"
+      rel="preload"
+      as="style"
       href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css"
+      />
+    </noscript>
+
+    <!-- Canonical + alt-language hreflang for SEO. -->
+    <link rel="canonical" href={Astro.url.href} />
+    <link rel="alternate" hreflang="ko" href={`https://nexora.minhojan-world.site${Astro.url.pathname.replace(/^\/en/, "") || "/"}`} />
+    <link rel="alternate" hreflang="en" href={`https://nexora.minhojan-world.site${Astro.url.pathname.startsWith("/en") ? Astro.url.pathname : "/en" + Astro.url.pathname}`} />
+    <link rel="alternate" hreflang="x-default" href={`https://nexora.minhojan-world.site${Astro.url.pathname.replace(/^\/en/, "") || "/"}`} />
+
+    <!-- Open Graph + Twitter -->
+    <meta property="og:locale" content={lang === "en" ? "en_US" : "ko_KR"} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:image" content="https://nexora.minhojan-world.site/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={desc} />
+    <meta name="twitter:image" content="https://nexora.minhojan-world.site/og-image.png" />
+
+    <!-- JSON-LD: Organization schema for richer SERP results. -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      name: site.name,
+      legalName: "NEXORA Systems Inc.",
+      url: "https://nexora.minhojan-world.site",
+      logo: "https://nexora.minhojan-world.site/og-image.png",
+      description: site.description,
+      email: site.email,
+      telephone: site.phone,
+      address: [
+        { "@type": "PostalAddress", streetAddress: site.address_hq,     addressCountry: "KR" },
+        { "@type": "PostalAddress", streetAddress: site.address_branch, addressCountry: "KR" },
+      ],
+      sameAs: [site.social.linkedin, site.social.github].filter(Boolean),
+    })}></script>
 
     <!-- Pre-paint theme + lang setter: prevents flash by running before <body>. -->
     <script is:inline>

@@ -1,0 +1,237 @@
+# Sveltia CMS — NEXORA
+# Customer signs in with GitHub via the OAuth Worker on your Cloudflare
+# (sveltia-cms-auth deployed at sveltia-auth.<your-cf-subdomain>.workers.dev).
+# Set GITHUB_CLIENT_ID + GITHUB_CLIENT_SECRET on that Worker; the GitHub
+# OAuth app's callback URL is "<base_url>/callback".
+
+backend:
+  name: github
+  repo: rowlow0gold-ops/company_project
+  branch: main
+  base_url: https://sveltia-auth.rowlow302606.workers.dev
+  site_domain: nexora.minhojan-world.site
+
+media_folder: "public/images"
+public_folder: "/images"
+
+collections:
+  # ────────────────── 한국어 ──────────────────
+  - name: site_ko
+    label: 사이트 정보 (한국어)
+    files:
+      - file: "src/data/site.json"
+        name: site
+        label: 기본 정보
+        fields:
+          - { name: name,           label: 브랜드명 (영문),  widget: string }
+          - { name: name_ko,        label: 브랜드명 (한글),  widget: string }
+          - { name: tagline_ko,     label: 슬로건 (한글),    widget: string }
+          - { name: tagline_en,     label: 슬로건 (영문),    widget: string }
+          - { name: description,    label: 회사 설명,        widget: text }
+          - { name: ceo,            label: 대표자,           widget: string }
+          - { name: biz_reg,        label: 사업자등록번호,    widget: string }
+          - { name: email,          label: 이메일,           widget: string }
+          - { name: phone,          label: 전화,             widget: string }
+          - { name: address_hq,     label: 본사 주소,        widget: string }
+          - { name: address_branch, label: 지사 주소,        widget: string }
+          - { name: google_form_url, label: 구글 폼 임베드 URL, widget: string }
+          - { name: turnstile_site_key, label: Turnstile Site Key, widget: string }
+          - name: social
+            label: 소셜
+            widget: object
+            fields:
+              - { name: linkedin,  label: LinkedIn URL,  widget: string, required: false }
+              - { name: github,    label: GitHub URL,    widget: string, required: false }
+              - { name: instagram, label: Instagram URL, widget: string, required: false }
+
+  - name: home_ko
+    label: 메인 페이지 (한국어)
+    files:
+      - file: "src/data/home.json"
+        name: home
+        label: 메인
+        fields:
+          - name: hero
+            label: 히어로
+            widget: object
+            fields:
+              - { name: eyebrow,    label: 상단 라벨,    widget: string }
+              - { name: title_ko,   label: 제목 (한글),  widget: text }
+              - { name: title_en,   label: 제목 (영문),  widget: text }
+              - { name: subtitle,   label: 서브타이틀,   widget: text }
+              - { name: cta_label,  label: CTA 라벨,    widget: string }
+              - { name: cta_link,   label: CTA 링크,    widget: string }
+              - { name: bgVideos,   label: 배경 비디오 URL 목록, widget: list, field: { name: url, widget: string } }
+              - { name: video,      label: 단일 배경 비디오 (fallback), widget: string, required: false }
+          - name: intro
+            label: 소개 섹션
+            widget: object
+            fields:
+              - { name: label, label: 상단 라벨, widget: string }
+              - { name: title, label: 제목,     widget: text }
+              - { name: body,  label: 본문,     widget: markdown }
+          - name: cta
+            label: 하단 CTA
+            widget: object
+            fields:
+              - { name: title,    label: 제목,    widget: text }
+              - { name: subtitle, label: 부제목,  widget: text }
+              - { name: label,    label: 버튼 라벨, widget: string }
+              - { name: link,     label: 버튼 링크, widget: string }
+
+  - name: services_ko
+    label: 서비스 (한국어)
+    files:
+      - file: "src/data/services.json"
+        name: services
+        label: 서비스 목록
+        fields:
+          - name: services
+            label: 서비스 카드
+            widget: list
+            fields:
+              - { name: id,      label: ID (URL slug),  widget: string }
+              - { name: label,   label: 번호 라벨,        widget: string }
+              - { name: title,   label: 제목,            widget: string }
+              - { name: summary, label: 요약,            widget: text }
+              - { name: image,   label: 대표 이미지 URL,  widget: string }
+              - { name: tags,    label: 태그,            widget: list, field: { name: tag, widget: string } }
+
+  - name: news_ko
+    label: 뉴스 (한국어)
+    files:
+      - file: "src/data/news.json"
+        name: news
+        label: 뉴스 / 미디어
+        fields:
+          - name: items
+            label: 뉴스 항목
+            widget: list
+            fields:
+              - { name: id,             label: ID,                 widget: number }
+              - { name: category,       label: 카테고리 (press/conference/award), widget: string }
+              - { name: category_label, label: 카테고리 라벨,        widget: string }
+              - { name: date,           label: 날짜,                widget: date }
+              - { name: title,          label: 제목,                widget: string }
+              - { name: excerpt,        label: 본문 요약,           widget: text }
+              - { name: image,          label: 대표 이미지 URL,      widget: string }
+              - { name: link,           label: 링크,                widget: string }
+
+  - name: about_ko
+    label: 회사 소개 (한국어)
+    files:
+      - file: "src/data/about.json"
+        name: about
+        label: 회사 소개
+        fields:
+          - { name: eyebrow,         label: 상단 라벨,    widget: string }
+          - { name: hero_title,      label: 히어로 제목,   widget: string }
+          - { name: hero_body,       label: 히어로 본문,   widget: text }
+          - { name: story_eyebrow,   label: Story 라벨,   widget: string }
+          - { name: story_title,     label: Story 제목,   widget: string }
+          - { name: story_body,      label: Story 본문 (문단 목록), widget: list, field: { name: para, widget: text } }
+          - { name: history_eyebrow, label: 연혁 라벨,    widget: string }
+          - name: history
+            label: 연혁 항목
+            widget: list
+            fields:
+              - { name: year, label: 연도, widget: string }
+              - { name: body, label: 내용, widget: text }
+
+  - name: careers_ko
+    label: 채용 (한국어)
+    files:
+      - file: "src/data/careers.json"
+        name: careers
+        label: 채용공고
+        fields:
+          - { name: eyebrow,             label: 상단 라벨,  widget: string }
+          - { name: hero_title,          label: 히어로 제목, widget: string }
+          - { name: hero_body,           label: 히어로 본문, widget: text }
+          - { name: all_openings_label,  label: 전체 보기 버튼 라벨,  widget: string }
+          - { name: all_openings_url,    label: 전체 보기 외부 URL,   widget: string }
+          - { name: external_label,      label: 외부 페이지 안내 라벨, widget: string }
+          - name: positions
+            label: 채용 포지션
+            widget: list
+            fields:
+              - { name: team,     label: 팀,        widget: string }
+              - { name: role,     label: 직무,      widget: string }
+              - { name: location, label: 근무지,    widget: string }
+              - { name: url,      label: 지원 외부 URL, widget: string }
+
+  - name: legal_ko
+    label: 약관 / 정책 (한국어)
+    files:
+      - file: "src/data/legal.json"
+        name: legal
+        label: 약관 · 개인정보 · 이메일 거부
+        fields:
+          - name: terms
+            label: 이용약관
+            widget: object
+            fields:
+              - { name: title,    label: 제목,       widget: string }
+              - { name: subtitle, label: 부제목,     widget: string, required: false }
+              - { name: updated,  label: 시행일,     widget: string, required: false }
+              - name: sections
+                label: 조항 목록
+                widget: list
+                fields:
+                  - { name: heading, label: 제목, widget: string }
+                  - { name: body,    label: 내용, widget: text }
+          - name: privacy
+            label: 개인정보처리방침
+            widget: object
+            fields:
+              - { name: title,    label: 제목,       widget: string }
+              - { name: subtitle, label: 부제목,     widget: string, required: false }
+              - { name: updated,  label: 시행일,     widget: string, required: false }
+              - name: sections
+                label: 조항 목록
+                widget: list
+                fields:
+                  - { name: heading, label: 제목, widget: string }
+                  - { name: body,    label: 내용, widget: text }
+          - name: email
+            label: 이메일무단수집거부
+            widget: object
+            fields:
+              - { name: title,    label: 제목,       widget: string }
+              - { name: subtitle, label: 부제목,     widget: string, required: false }
+              - { name: updated,  label: 시행일,     widget: string, required: false }
+              - name: sections
+                label: 조항 목록
+                widget: list
+                fields:
+                  - { name: heading, label: 제목, widget: string }
+                  - { name: body,    label: 내용, widget: text }
+
+  # ────────────────── English ──────────────────
+  - name: site_en
+    label: Site info (English)
+    files:
+      - file: "src/data/en/site.json"
+        name: site
+        label: Basics
+        fields:
+          - { name: name,           label: Brand name,           widget: string }
+          - { name: name_ko,        label: Long brand label,     widget: string }
+          - { name: tagline_ko,     label: Tagline (legacy KO),  widget: string }
+          - { name: tagline_en,     label: Tagline,              widget: string }
+          - { name: description,    label: Description,          widget: text }
+          - { name: ceo,            label: CEO,                  widget: string }
+          - { name: biz_reg,        label: Business reg. no.,    widget: string }
+          - { name: email,          label: Email,                widget: string }
+          - { name: phone,          label: Phone,                widget: string }
+          - { name: address_hq,     label: HQ address,           widget: string }
+          - { name: address_branch, label: Branch address,       widget: string }
+          - { name: google_form_url, label: Google Form embed URL, widget: string }
+          - { name: turnstile_site_key, label: Turnstile Site Key, widget: string }
+          - name: social
+            label: Social
+            widget: object
+            fields:
+              - { name: linkedin,  label: LinkedIn URL,  widget: string, required: false }
+              - { name: github,    label: GitHub URL,    widget: string, required: false }
+              - { name: instagram, label: Instagram URL, widget: string, required: false }

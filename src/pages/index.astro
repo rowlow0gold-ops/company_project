@@ -40,7 +40,8 @@ const formatDate = (iso: string) => {
             autoplay={i === 0}
             muted
             playsinline
-            preload={i === 0 ? "auto" : "none"}
+            preload={i === 0 ? "metadata" : "none"}
+            fetchpriority={i === 0 ? "high" : "low"}
             class:list={[
               "absolute inset-0 w-full h-full object-cover transition-opacity duration-1000",
               i === 0 ? "opacity-100" : "opacity-0",
