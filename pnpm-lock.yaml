@@ -9,7 +9,7 @@ importers:
   .:
     dependencies:
       '@astrojs/cloudflare':
-        specifier: '12'
+        specifier: ^12.6.13
         version: 12.6.13(astro@5.18.1(jiti@2.7.0)(lightningcss@1.32.0)(rollup@4.60.4)(typescript@5.9.3))(jiti@2.7.0)(lightningcss@1.32.0)
       '@tailwindcss/vite':
         specifier: ^4.1.7
