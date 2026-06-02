@@ -19,3 +19,11 @@
 
 /*.woff2
   Cache-Control: public, max-age=31536000, immutable
+
+# Sveltia CMS — the bundle lives on unpkg, talks to api.github.com and the
+# OAuth proxy Worker. The /admin/* page is noindex'd and only used by
+# authenticated editors, so we override the strict public CSP here.
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+  Cross-Origin-Resource-Policy: cross-origin
+  Content-Security-Policy: default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https:; img-src 'self' https: data: blob:; font-src 'self' https: data:; connect-src 'self' https://api.github.com https://unpkg.com https://*.workers.dev https://challenges.cloudflare.com; frame-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'
